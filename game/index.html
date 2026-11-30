@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glimmer Reef — a survival game</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #08131a; height: 100%; overflow: hidden; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: "Trebuchet MS", Verdana, sans-serif; color: #cfe3d8; }
+  canvas { width: min(1280px, 100vw, calc((100vh - 34px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; background: #0e4a5e; border-radius: 8px; box-shadow: 0 12px 48px rgba(0,0,0,0.5); }
+  p { margin: 10px 0 0; font-size: 13px; opacity: 0.75; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<p>WASD / arrows — move &nbsp;·&nbsp; E — gather &nbsp;·&nbsp; B — craft &nbsp;·&nbsp; Q — eat berries &nbsp;·&nbsp; Click — swing lantern &nbsp;·&nbsp; 1–4 — build</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
