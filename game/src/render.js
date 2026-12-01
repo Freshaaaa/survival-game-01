@@ -181,7 +181,10 @@ function drawStructure(ctx, s, t) {
     ctx.moveTo(s.x - 8, s.y - 4);
     ctx.lineTo(s.x + 8, s.y + 4);
     ctx.stroke();
-    drawFlame(ctx, s.x, s.y - 4, 1, t);
+    // A campfire only burns while lit: in daylight a built-but-unlit ring
+    // shows stone and logs, no flame. (The pyre below already gates its
+    // flame on s.lit the same way.)
+    if (s.lit) drawFlame(ctx, s.x, s.y - 4, 1, t);
   } else if (s.kind === 'shelter') {
     ctx.fillStyle = '#7a5a38';
     ctx.beginPath();

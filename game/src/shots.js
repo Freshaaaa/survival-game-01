@@ -38,13 +38,15 @@ export function applyShot(state, n) {
   clearScene(state);
 
   if (n === 1) {
-    // Cover, day: Wren by a lit campfire and her shelter, stores gathered,
+    // Cover, day: Wren by her shelter and a campfire ring built but not
+    // burning — a flame in broad daylight made no sense, and the ring
+    // still shows the campfire as a built structure. Stores gathered,
     // a wisp lurking at the treeline.
     setTime(state, 0.3);
     p.x = cx + 30;
     p.y = cy + 70;
     state.inv = { wood: 14, stone: 9, fiber: 7, berries: 5 };
-    w.structures.push({ kind: 'campfire', x: cx + 95, y: cy + 95, lit: true });
+    w.structures.push({ kind: 'campfire', x: cx + 95, y: cy + 95, lit: false });
     w.structures.push({ kind: 'shelter', x: cx - 120, y: cy + 110, lit: false });
     state.wisps.push({
       x: cx + 330, y: cy - 190, hp: 2, r: 13, speed: 100,
