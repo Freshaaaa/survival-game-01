@@ -4,7 +4,10 @@
 
 export function createInput(canvas) {
   const keys = new Set();
-  const justPressed = new Set();
+  // A press stays visible for a short window (150ms), not just one frame:
+  // a quick tap that lands between two frames on a slow machine still
+  // reaches the game on the next frame, instead of being silently dropped.
+  const justPressed = new Map(); // code -> performance.now() of the keydown
   const mouse = { x: canvas.width / 2, y: canvas.height / 2, down: false, clicked: false, button: 0 };
 
   const GAME_KEYS = [
@@ -25,7 +28,7 @@ export function createInput(canvas) {
     if (GAME_KEYS.includes(e.code)) e.preventDefault();
     if (!e.repeat) {
       keys.add(e.code);
-      justPressed.add(e.code);
+      justPressed.set(e.code, performance.now());
     }
   });
   window.addEventListener('keyup', (e) => keys.delete(e.code));
@@ -56,14 +59,20 @@ export function createInput(canvas) {
     justPressed,
     mouse,
     pressed(code) {
-      return justPressed.has(code);
+      const t = justPressed.get(code);
+      return t !== undefined && performance.now() - t < 150;
     },
     down(code) {
       return keys.has(code);
     },
     // Call once per frame, after the game has read this frame's input.
+    // Presses older than the window are dropped here; fresh ones survive
+    // into the next frame so a tap is never lost between frames.
     endFrame() {
-      justPressed.clear();
+      const now = performance.now();
+      for (const [code, t] of justPressed) {
+        if (now - t >= 150) justPressed.delete(code);
+      }
       mouse.clicked = false;
     },
     // Normalised WASD / arrow movement vector, {x, y} in [-1, 1].

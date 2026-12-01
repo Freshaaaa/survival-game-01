@@ -63,6 +63,12 @@ Object.defineProperty(window, '__game', { get: () => state });
 if (shotNo >= 1 && shotNo <= 4) applyShot(state, shotNo);
 
 function update(dt) {
+  // R restarts from anywhere but the title (there is nothing to restart
+  // yet): mid-game, win or game over, one press starts a fresh island.
+  if (state.mode !== 'title' && input.pressed('KeyR')) {
+    state = createGame();
+    return;
+  }
   if (state.mode === 'title') {
     if (input.pressed('Enter') || input.mouse.clicked) {
       audio.ensure();
@@ -72,7 +78,7 @@ function update(dt) {
     return;
   }
   if (state.mode === 'gameover' || state.mode === 'win') {
-    if (input.pressed('KeyR') || input.mouse.clicked) state = createGame();
+    if (input.mouse.clicked) state = createGame();
     return;
   }
 

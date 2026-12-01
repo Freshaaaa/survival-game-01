@@ -75,7 +75,15 @@ export function updatePlayer(state, input, dt) {
   }
 
   // Gathering: hold E beside a resource and the ring fills.
-  const target = nearestResource(state);
+  // While E is held the target locks, so the ring never jumps to a nearer
+  // node of another kind mid-gather — not even after a yield, when the
+  // ring resets and a fresh nearest-pick would otherwise switch the node.
+  // It only re-targets when the node is done, out of reach, or E is let go.
+  let target = p.gatherTarget;
+  const locked = target && target.amount > 0
+    && dist(p.x, p.y, target.x, target.y) <= CONFIG.GATHER_RANGE
+    && input.down('KeyE');
+  if (!locked) target = nearestResource(state);
   p.gatherTarget = target;
   if (target && input.down('KeyE')) {
     p.gatherT += dt;
