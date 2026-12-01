@@ -90,11 +90,13 @@ export function applyShot(state, n) {
     state.toast = { text: 'Hold E to gather.', t: 99 };
   } else if (n === 4) {
     // Building: placing the shelter beside the campfire, ghost on the ground.
+    // Same daylight rule as the cover: the campfire ring is built but not
+    // burning in the day, so no flame in this shot either.
     setTime(state, 0.44);
     p.x = cx + 30;
     p.y = cy + 70;
     state.inv = { wood: 10, stone: 6, fiber: 6, berries: 4 };
-    w.structures.push({ kind: 'campfire', x: cx + 95, y: cy + 95, lit: true });
+    w.structures.push({ kind: 'campfire', x: cx + 95, y: cy + 95, lit: false });
     centreCameraOnPlayer(state);
     state.craft.placing = 'shelter';
     state.craft.placingName = 'Shelter';
