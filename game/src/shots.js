@@ -77,26 +77,29 @@ export function applyShot(state, n) {
     w.fogT = 0.3;
     state.toast = { text: 'Night falls — stay in the light.', t: 99 };
   } else if (n === 3) {
-    // Gathering: mid-gather at a berry bush, driftwood beside, stores filling.
-    setTime(state, 0.16);
-    p.x = cx + 30;
-    p.y = cy + 70;
+    // Gathering, dusk: mid-gather on driftwood at the south-east shore,
+    // warm golden-hour light — a different hour and a different shore from
+    // the bright day cover, so this shot reads as its own moment.
+    setTime(state, 0.6);
+    p.x = cx + 250;
+    p.y = cy + 280;
     state.inv = { wood: 6, stone: 4, fiber: 2, berries: 3 };
-    const bush = { kind: 'berries', x: cx + 64, y: cy + 80, amount: 4, max: 4, seed: 0.7, regrow: 0 };
-    w.resources.push(bush);
-    w.resources.push({ kind: 'wood', x: cx + 150, y: cy + 20, amount: 3, max: 3, seed: 2.9, regrow: 0 });
-    p.gatherTarget = bush;
+    const drift = { kind: 'wood', x: cx + 262, y: cy + 272, amount: 3, max: 3, seed: 2.9, regrow: 0 };
+    w.resources.push(drift);
+    w.resources.push({ kind: 'fiber', x: cx + 180, y: cy + 320, amount: 3, max: 3, seed: 1.4, regrow: 0 });
+    p.gatherTarget = drift;
     p.gatherT = 0.42;
     state.toast = { text: 'Hold E to gather.', t: 99 };
   } else if (n === 4) {
-    // Building: placing the shelter beside the campfire, ghost on the ground.
-    // Same daylight rule as the cover: the campfire ring is built but not
-    // burning in the day, so no flame in this shot either.
-    setTime(state, 0.44);
-    p.x = cx + 30;
-    p.y = cy + 70;
+    // Building, dawn: placing the shelter beside the campfire at the
+    // north-west treeline, cool dim morning light — a different hour and a
+    // different corner from the cover and the dusk gather. The campfire ring
+    // stays unlit (same daylight rule as the cover).
+    setTime(state, 0.02);
+    p.x = cx - 200;
+    p.y = cy - 250;
     state.inv = { wood: 10, stone: 6, fiber: 6, berries: 4 };
-    w.structures.push({ kind: 'campfire', x: cx + 95, y: cy + 95, lit: false });
+    w.structures.push({ kind: 'campfire', x: cx - 135, y: cy - 225, lit: false });
     centreCameraOnPlayer(state);
     state.craft.placing = 'shelter';
     state.craft.placingName = 'Shelter';
